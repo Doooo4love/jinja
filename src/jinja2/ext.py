@@ -735,7 +735,10 @@ class _CommentFinder:
                     except ValueError:
                         continue
                     if prefix in self.comment_tags:
-                        return [comment.rstrip()]
+                        # Return the full comment including the tag, like
+                        # Babel's Python extractor. Babel removes the tag
+                        # itself when strip_comment_tags is enabled.
+                        return [f"{prefix} {comment.rstrip()}"]
             return []
         finally:
             self.offset = offset

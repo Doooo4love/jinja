@@ -14,6 +14,9 @@ Unreleased
     :pr:`1793`
 -   Use ``flit_core`` instead of ``setuptools`` as build backend.
 
+-   The Babel extractor returns translator comments with their tag, like
+    Babel's Python extractor, so ``strip_comment_tags`` controls whether
+    the tag is removed. :issue:`2288`
 
 Version 3.1.6
 -------------
